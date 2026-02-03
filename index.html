@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pago Móvil - Autobús</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .header {
+            background: linear-gradient(90deg, #0071e3 0%, #0056b3 100%);
+            color: white;
+            padding: 32px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .card {
+            background: #f8f9fa;
+            border-radius: 18px;
+            padding: 32px;
+            margin-bottom: 30px;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .data-group {
+            margin-bottom: 28px;
+        }
+        
+        .data-label {
+            font-size: 0.95rem;
+            color: #6c757d;
+            font-weight: 500;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .data-value {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #1d1d1f;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            align-items: center;
+        }
+        
+        .data-value:last-child {
+            border-bottom: none;
+        }
+        
+        .icon {
+            margin-right: 15px;
+            color: #0071e3;
+            font-size: 1.5rem;
+            width: 32px;
+            text-align: center;
+        }
+        
+        .bank-icon {
+            background-color: #0071e3;
+            color: white;
+            border-radius: 8px;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .copy-section {
+            background-color: #f8f9fa;
+            border-radius: 18px;
+            padding: 24px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .copy-btn {
+            background: linear-gradient(90deg, #0071e3 0%, #0056b3 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 18px 32px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 280px;
+        }
+        
+        .copy-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(0, 113, 227, 0.3);
+        }
+        
+        .copy-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .copy-btn i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+        
+        .instructions {
+            margin-top: 40px;
+            background-color: white;
+            border-radius: 18px;
+            padding: 28px;
+            border-left: 5px solid #0071e3;
+        }
+        
+        .instructions h3 {
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            color: #1d1d1f;
+        }
+        
+        .instructions ol {
+            padding-left: 22px;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background-color: #34c759;
+            color: white;
+            padding: 18px 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            transform: translateX(150%);
+            transition: transform 0.4s ease;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification i {
+            margin-right: 12px;
+            font-size: 1.3rem;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #6c757d;
+            font-size: 0.9rem;
+            padding-bottom: 20px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 20px;
+            }
+            
+            .header {
+                padding: 28px 25px;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .content {
+                padding: 25px;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+            
+            .data-value {
+                font-size: 1.5rem;
+            }
+            
+            .copy-btn {
+                padding: 16px 24px;
+            }
+            
+            .notification {
+                top: 20px;
+                right: 20px;
+                left: 20px;
+                text-align: center;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .data-value {
+                font-size: 1.3rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Pago Móvil</h1>
+            <p>Datos para realizar el pago al subir al autobús</p>
+        </div>
+        
+        <div class="content">
+            <div class="card">
+                <div class="data-group">
+                    <div class="data-label">Tipo de Pago</div>
+                    <div class="data-value">
+                        <div class="icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <span id="pago-type">PAGO MÓVIL</span>
+                    </div>
+                </div>
+                
+                <div class="data-group">
+                    <div class="data-label">Banco</div>
+                    <div class="data-value">
+                        <div class="bank-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <span id="bank-name">BCO VNZLA (0102)</span>
+                    </div>
+                </div>
+                
+                <div class="data-group">
+                    <div class="data-label">Número de Cédula o Teléfono</div>
+                    <div class="data-value">
+                        <div class="icon">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <span id="cedula">11.098.740</span>
+                    </div>
+                </div>
+                
+                <div class="data-group">
+                    <div class="data-label">Número de Teléfono</div>
+                    <div class="data-value">
+                        <div class="icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <span id="phone">0412 - 457.43.44</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copy-section">
+                <button class="copy-btn" id="copy-btn">
+                    <i class="far fa-copy"></i> Copiar datos al portapapeles
+                </button>
+                <p style="margin-top: 12px; font-size: 0.9rem; color: #6c757d;">
+                    Luego pega los datos en la aplicación de tu banco
+                </p>
+            </div>
+            
+            <div class="instructions">
+                <h3>Instrucciones para pagar:</h3>
+                <ol>
+                    <li>Abre la aplicación de tu banco y selecciona "Pago Móvil"</li>
+                    <li>Ingresa los datos que se muestran arriba</li>
+                    <li>Verifica que la información sea correcta antes de enviar</li>
+                    <li>Comparte el comprobante con el conductor si es necesario</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span>¡Datos copiados al portapapeles!</span>
+    </div>
+    
+    <div class="footer">
+        <p>Diseñado para facilitar los pagos en el autobús • Actualizado el 2023</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const copyButton = document.getElementById('copy-btn');
+            const notification = document.getElementById('notification');
+            
+            // Datos a copiar
+            const pagoType = document.getElementById('pago-type').textContent;
+            const bankName = document.getElementById('bank-name').textContent;
+            const cedula = document.getElementById('cedula').textContent;
+            const phone = document.getElementById('phone').textContent;
+            
+            // Texto formateado para copiar
+            const dataToCopy = `PAGO MÓVIL
+${bankName}
+${cedula}
+${phone}`;
+            
+            // Función para copiar al portapapeles
+            copyButton.addEventListener('click', function() {
+                navigator.clipboard.writeText(dataToCopy)
+                    .then(() => {
+                        // Mostrar notificación
+                        notification.classList.add('show');
+                        
+                        // Ocultar notificación después de 3 segundos
+                        setTimeout(() => {
+                            notification.classList.remove('show');
+                        }, 3000);
+                    })
+                    .catch(err => {
+                        console.error('Error al copiar: ', err);
+                        // Fallback para navegadores antiguos
+                        const textArea = document.createElement('textarea');
+                        textArea.value = dataToCopy;
+                        document.body.appendChild(textArea);
+                        textArea.select();
+                        try {
+                            document.execCommand('copy');
+                            // Mostrar notificación
+                            notification.classList.add('show');
+                            
+                            // Ocultar notificación después de 3 segundos
+                            setTimeout(() => {
+                                notification.classList.remove('show');
+                            }, 3000);
+                        } catch (err) {
+                            console.error('Fallback error: ', err);
+                            alert('No se pudo copiar al portapapeles. Por favor, copia manualmente los datos.');
+                        }
+                        document.body.removeChild(textArea);
+                    });
+            });
+            
+            // Efecto de aparición al cargar la página
+            const container = document.querySelector('.container');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                container.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
